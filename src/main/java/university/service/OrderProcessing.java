@@ -23,11 +23,11 @@ public abstract class OrderProcessing {
             generateCheck(order);
             complete(order);
         } catch (AppException e) {
-            log.warn("Бізнес-помилка: {}", e.getMessage());
+            log.warn("Помилка: {}", e.getMessage());
             throw e;
         } catch (Exception e) {
             log.error("Критичний збій системи", e);
-            throw new OrderProcessingException("Помилка інфраструктури", e);
+            throw new OrderProcessingException("Помилка створення", e);
         }
     }
 
@@ -42,7 +42,7 @@ public abstract class OrderProcessing {
         double fee = paymentMethod.calculateFee(base);
         double discount = paymentMethod.calculateDiscount(base);
         order.setTotalAmount(base + fee - discount);
-        log.info("Розраховано: комісія {}, знижка {}. Разом: {}", fee, discount, order.getTotalAmount());
+        log.info("Розраховано: комісія: {}, знижка: {}. Разом: {}", fee, discount, order.getTotalAmount());
     }
 
     private void pay(Order order) throws PaymentException {

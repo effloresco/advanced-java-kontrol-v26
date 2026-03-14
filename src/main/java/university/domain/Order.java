@@ -6,7 +6,7 @@ import java.util.Objects;
 public class Order {
     private final long id;
     private final String email;
-    private OrderItem[] items = null;
+    private OrderItem[] items;
     private String status;
     private double totalAmount;
 
@@ -20,18 +20,23 @@ public class Order {
         if (items == null) {
             this.items = new OrderItem[0];
         } else
-            Arrays.copyOf(items, items.length);
+            this.items = Arrays.copyOf(items, items.length);
         this.status = status;
 
         double sum = 0;
-        for (OrderItem item : this.items) {
-            sum += item.getPrice();
+        if (this.items != null) {
+            for (OrderItem item : this.items) {
+                sum += item.getPrice();
+            }
         }
         this.totalAmount = sum;
     }
 
     public OrderItem[] getItems() {
-        return Arrays.copyOf(items, items.length);
+        if (items != null)
+            return Arrays.copyOf(items, items.length);
+        else
+            return new OrderItem[0];
     }
 
     public long getId() {

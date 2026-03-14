@@ -1,5 +1,4 @@
 package university.domain;
-import java.util.*;
 
 public record Money (double amount){
     public Money {
